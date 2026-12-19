@@ -1,0 +1,9 @@
+description: "The website for Forkcloser: one static page, no build step, the repository list tested against a snapshot of the organisation"
+homepage: "https://www.forkcloser.org/"
+topics:
+  - cloudflare-pages
+  - css
+  - forkcloser
+  - html
+  - static-site
+  - website
