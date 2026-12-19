@@ -119,7 +119,7 @@ regen:
     trap 'rm -f "$errfile"' EXIT
     for name in $(jq -r '.[].name' data/repos.json | tr -d '\r'); do
         if body=$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/forkcloser/$name/contents/UPSTREAM.md" 2>"$errfile"); then
-            kind=$(printf '%s\n' "$body" | grep -m1 -oE '^(Fork|Repackaging|Port) of' | tr -d '\r' | awk '{print tolower($1)}' || true)
+            kind=$(grep -m1 -oE '^(Fork|Repackaging|Port) of' <<<"$body" | tr -d '\r' | awk '{print tolower($1)}' || true)
         elif grep -q 'HTTP 404' "$errfile"; then
             kind=''
         else
